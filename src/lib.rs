@@ -446,7 +446,7 @@ impl Message {
             VerifyingKey::recover_from_prehash(&prehash, &signature, recovery_id)?;
 
         let recovered_address = Keccak256::default()
-            .chain_update(&pk.to_encoded_point(false).as_bytes()[1..])
+            .chain_update(&pk.to_sec1_point(false).as_bytes()[1..])
             .finalize();
 
         let recovered_address: &[u8] = &recovered_address[12..];
